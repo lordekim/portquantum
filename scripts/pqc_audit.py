@@ -394,6 +394,9 @@ def iter_scannable_files(root: Path, exclude_self: Optional[Path]) -> Iterable[P
             fpath = base / fname
             if exclude_self and fpath.resolve() == exclude_self:
                 continue
+            lower_name = fname.lower()
+            if lower_name.endswith(".cdx.json") or lower_name == "pqc-migration-report.md":
+                continue
             if fname in SCAN_FILENAMES or fpath.suffix.lower() in SCAN_EXTENSIONS:
                 try:
                     if fpath.stat().st_size <= 2 * 1024 * 1024:  # Skip blobs > 2 MB
