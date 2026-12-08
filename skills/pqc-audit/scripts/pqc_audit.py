@@ -35,10 +35,10 @@ SCAN_EXTENSIONS = {
     ".go", ".rs", ".java", ".kt", ".kts", ".scala",
     ".cs", ".fs", ".c", ".cc", ".cpp", ".cxx", ".h", ".hpp",
     ".rb", ".php", ".swift", ".m", ".mm", ".dart", ".ex", ".exs",
-    # Configs & IaC
+    # Configs, Schemas & IaC
     ".conf", ".cnf", ".cfg", ".ini", ".nginx", ".haproxy",
     ".yaml", ".yml", ".toml", ".json", ".tf", ".hcl", ".xml",
-    ".properties", ".env", ".sh", ".ps1",
+    ".properties", ".env", ".sh", ".ps1", ".sql", ".prisma",
     # Public key / certificate metadata headers
     ".pem", ".crt", ".cer", ".pub",
 }
@@ -54,6 +54,8 @@ SKIP_DIRS = {
     "__pycache__", ".mypy_cache", ".pytest_cache", ".ruff_cache",
     "dist", "build", "out", "target", "vendor", ".next", ".nuxt",
     "coverage", ".idea", ".vscode", "bin", "obj",
+    # Installed AI agent skill / customization folders inside target workspaces
+    ".agents", "_agents", ".agent", "_agent", ".claude", ".gemini", ".codex", ".cursor",
 }
 
 IGNORE_MARKER_RE = re.compile(r"(?:pqc-audit|portquantum)\s*:\s*ignore", re.IGNORECASE)
@@ -201,7 +203,7 @@ RULES: List[CryptoRule] = [
             r"\b(?:hashlib\.md5|hashlib\.sha1|hashes\.MD5|hashes\.SHA1|"
             r"createHash\s*\(\s*['\"](?:md5|sha1|sha-1)['\"]|"
             r"MessageDigest\.getInstance\s*\(\s*['\"](?:MD5|SHA-1|SHA1)['\"]|"
-            r"crypto/md5|crypto/sha1|MD5\.Create|SHA1\.Create)\b"
+            r"crypto/md5|crypto/sha1|MD5\.Create|SHA1\.Create|hmac-sha1(?:-96)?)\b"
         ),
         replacement="SHA-384, SHA-512, or SHA3-256 (or Argon2id for passwords)",
         rationale="MD5 and SHA-1 suffer practical classical collision attacks and fall far below post-quantum security margins.",
@@ -248,7 +250,7 @@ RULES: List[CryptoRule] = [
         hndl_exposure=True,
         quantum_level=0,
         pattern=re.compile(
-            r"\b(?:AES-128-(?:GCM|CBC|CTR|CCM)|aes-128-(?:gcm|cbc|ctr)|"
+            r"\b(?:AES-?128-(?:GCM|CBC|CTR|CCM|SHA256)|aes-?128-(?:gcm|cbc|ctr)|"
             r"TLS_AES_128_GCM_SHA256|AES_128_GCM|bit_length\s*=\s*128)\b",
             re.IGNORECASE,
         ),
@@ -295,6 +297,22 @@ RULES: List[CryptoRule] = [
         pattern=re.compile(r"\b(?:XMSS|XMSSMT|HSS_LMS|LMS_SHA256)\b"),
         replacement="Stateless ML-DSA (FIPS 204) or SLH-DSA (FIPS 205) unless signing state is hardware-locked in an HSM",
         rationale="Reusing a single LMS/XMSS state index (e.g., container rollback/fork) compromises the private key.",
+    ),
+    CryptoRule(
+        rule_id="PQC-SCHEMA-001",
+        name="Narrow Database Column for Cryptographic Key or Signature (< 2048 chars)",
+        algorithm_family="Schema-Size-Constraint",
+        primitive="schema",
+        severity="HIGH",
+        hndl_exposure=False,
+        quantum_level=0,
+        pattern=re.compile(
+            r"\b\w*(?:public_key|pubkey|encapsulation_key|verify_key|signature)\w*\s+"
+            r"(?:VARCHAR|NVARCHAR|CHAR|character varying)\s*\(\s*(?:[1-9]\d{0,2}|1\d{3})\s*\)",
+            re.IGNORECASE,
+        ),
+        replacement="BYTEA / BLOB or TEXT (ML-KEM-768 keys are 1,184 B; ML-DSA-65 signatures are 3,309 B / 4,412 Base64 chars)",
+        rationale="Narrow VARCHAR columns silently truncate or reject 1.2-4.6 KB Post-Quantum keys and signatures.",
     ),
     # --- SAFE: Positive Inventory of NIST PQC & Post-Grover Primitives for CBOM ---
     CryptoRule(
@@ -392,7 +410,7 @@ def iter_scannable_files(root: Path, exclude_self: Optional[Path]) -> Iterable[P
         base = Path(dirpath)
         for fname in sorted(filenames):
             fpath = base / fname
-            if exclude_self and fpath.resolve() == exclude_self:
+            if exclude_self and (fpath.resolve() == exclude_self or fname == "pqc_audit.py"):
                 continue
             lower_name = fname.lower()
             if lower_name.endswith(".cdx.json") or lower_name == "pqc-migration-report.md":
