@@ -1,19 +1,19 @@
 <div align="center">
 
-<img src="./assets/banner.svg" alt="PortQuantum — Post-Quantum Cryptography Migration Skill & CycloneDX CBOM Auditor" width="100%" />
+<img src="./assets/banner.svg" alt="PortQuantum — Post-Quantum Cryptography Agent Skills & Slash Commands" width="100%" />
 
 <br />
 
-[![Agent Skill](https://img.shields.io/badge/Agent_Skill-SKILL.md-38BDF8?style=flat-square&labelColor=0F172A)](./SKILL.md)
-[![NIST Standards](https://img.shields.io/badge/NIST-FIPS_203_%C2%B7_204_%C2%B7_205_%C2%B7_206-818CF8?style=flat-square&labelColor=0F172A)](./references/nist-standards-and-sizing.md)
-[![Roadmap](https://img.shields.io/badge/Timeline-NIST_IR_8547_%26_CNSA_2.0-34D399?style=flat-square&labelColor=0F172A)](./references/nist-standards-and-sizing.md)
-[![CBOM](https://img.shields.io/badge/CBOM-CycloneDX_1.6-F59E0B?style=flat-square&labelColor=0F172A)](./scripts/pqc_audit.py)
-[![Python](https://img.shields.io/badge/Python_3.9%2B-Zero_Dependencies-3776AB?style=flat-square&labelColor=0F172A)](./scripts/pqc_audit.py)
+[![Agent Skills](https://img.shields.io/badge/Agent_Skills-4_Slash_Commands-38BDF8?style=flat-square&labelColor=0F172A)](#-slash-commands)
+[![NIST Standards](https://img.shields.io/badge/NIST-FIPS_203_%C2%B7_204_%C2%B7_205_%C2%B7_206-818CF8?style=flat-square&labelColor=0F172A)](./skills/pqc-audit/references/nist-standards-and-sizing.md)
+[![Roadmap](https://img.shields.io/badge/Timeline-NIST_IR_8547_%26_CNSA_2.0-34D399?style=flat-square&labelColor=0F172A)](./skills/pqc-audit/references/nist-standards-and-sizing.md)
+[![CBOM](https://img.shields.io/badge/CBOM-CycloneDX_1.6-F59E0B?style=flat-square&labelColor=0F172A)](./skills/pqc-audit/scripts/pqc_audit.py)
+[![Python](https://img.shields.io/badge/Python_3.9%2B-Zero_Dependencies-3776AB?style=flat-square&labelColor=0F172A)](./skills/pqc-audit/scripts/pqc_audit.py)
 [![License: MIT](https://img.shields.io/badge/License-MIT-94A3B8?style=flat-square&labelColor=0F172A)](./LICENSE)
 
-**An open `SKILL.md` package and zero-dependency cryptographic auditor that equips AI coding agents to migrate real-world projects to quantum-resistant cryptography without breaking production.**
+**A multi-skill `SKILL.md` plugin bundle and zero-dependency CycloneDX 1.6 CBOM auditor that equips AI coding agents to migrate projects to quantum-resistant cryptography.**
 
-[Quick Install](#-quick-install) · [Why a Skill?](#-why-migrate-with-a-dedicated-skill) · [How It Works](#-how-it-works) · [CBOM Auditor CLI](#-standalone-cli--cyclonedx-16-cbom-generator) · [Algorithm & Size Matrix](#-algorithm--wire-size-reference) · [Prompt Cookbook](#-agent-prompt-cookbook)
+[Quick Install](#-quick-install) · [Why a Skill?](#-why-migrate-with-a-dedicated-skill) · [How It Works](#-how-it-works) · [CBOM Auditor CLI](#-standalone-cli--cyclonedx-16-cbom-generator) · [Algorithm & Size Matrix](#-algorithm--wire-size-reference) · [Slash Commands](#-slash-commands)
 
 </div>
 
@@ -26,33 +26,35 @@
 
 ## ⚡ Quick Install
 
-Install **PortQuantum** once and any compatible AI coding agent automatically discovers when and how to run PQC audits, design hybrid wire envelopes, and upgrade application and infrastructure cryptography.
+PortQuantum follows the standard `plugin.json` + `skills/<command>/SKILL.md` bundle layout, so every bundled skill automatically registers as both an **autonomous skill** and a **`/` slash command** (`/pqc-audit`, `/pqc-migrate`, `/pqc-harden`, `/pqc-verify`).
 
-### Universal Agent Skills CLI (`npx skills`)
+### Option 1: Universal Agent Skills CLI (`npx skills`)
 
 ```bash
+# Install all 4 slash-command skills into Claude Code, Antigravity, Codex, Cursor, or Gemini CLI
 npx skills add lordekim/portquantum
 ```
 
-### Direct Git Clone (Per Agent Runtime)
-
-| AI Coding Agent | Project-Local Path *(Team / VCS)* | Global Path *(All Projects)* |
-| :--- | :--- | :--- |
-| **Claude Code** | `.claude/skills/portquantum` | `~/.claude/skills/portquantum` |
-| **Google Antigravity** | `.agents/skills/portquantum` | `~/.gemini/config/skills/portquantum` |
-| **OpenAI Codex / Cursor** | `.agents/skills/portquantum` | `~/.agents/skills/portquantum` |
-| **Gemini CLI** | `.gemini/skills/portquantum` | `~/.gemini/skills/portquantum` |
+### Option 2: Antigravity Plugin Bundle (`agy plugin`)
 
 ```bash
-# Example: Install into a repository's shared .agents/skills folder
-git clone https://github.com/lordekim/portquantum.git .agents/skills/portquantum
+agy plugin install https://github.com/lordekim/portquantum
 ```
+
+### Option 3: Manual Git Clone
+
+| AI Coding Agent | Installation Command |
+| :--- | :--- |
+| **Google Antigravity** *(Plugin)* | `git clone https://github.com/lordekim/portquantum.git ~/.gemini/config/plugins/portquantum` |
+| **Claude Code** *(Skills)* | `git clone https://github.com/lordekim/portquantum.git /tmp/pq && cp -r /tmp/pq/skills/* ~/.claude/skills/` |
+| **OpenAI Codex / Cursor** *(Project)* | `git clone https://github.com/lordekim/portquantum.git /tmp/pq && mkdir -p .agents/skills && cp -r /tmp/pq/skills/* .agents/skills/` |
+| **Gemini CLI** *(Global)* | `git clone https://github.com/lordekim/portquantum.git /tmp/pq && mkdir -p ~/.gemini/skills && cp -r /tmp/pq/skills/* ~/.gemini/skills/` |
 
 ---
 
 ## 🧠 Why Migrate With a Dedicated Skill?
 
-Out-of-the-box LLMs routinely introduce **subtle cryptographic and architectural bugs** when asked to "upgrade encryption to post-quantum." PortQuantum enforces hard engineering invariants across every phase:
+Out-of-the-box LLMs routinely introduce **subtle cryptographic and architectural bugs** when asked to upgrade encryption to post-quantum. PortQuantum enforces hard engineering invariants across every phase:
 
 | Common LLM Failure Mode | What PortQuantum Enforces Instead |
 | :--- | :--- |
@@ -67,36 +69,49 @@ Out-of-the-box LLMs routinely introduce **subtle cryptographic and architectural
 
 ## 🔄 How It Works
 
-PortQuantum uses **progressive disclosure**—keeping [SKILL.md](./SKILL.md) lean (~170 lines) while loading specialized deep-dive references only when relevant to your stack:
+Each stage of a Post-Quantum migration is packaged as its own focused, self-contained skill under [`skills/`](./skills/) with negative triggers so your agent loads only the tokens required for the current step:
 
 ```mermaid
 flowchart LR
-    A["1. Discovery (CBOM Scan)"] --> B["2. Triage (HNDL P0 vs Auth P2)"]
-    B --> C["3. Sizing (Cookies, MTU & DB)"]
-    C --> D["4. Hybrid Upgrade (Code & TLS)"]
-    D --> E["5. Verify (Tamper & Audit Gate)"]
+    A["/pqc-audit (CBOM & HNDL Scan)"] --> B["/pqc-migrate (Hybrid Code Upgrade)"]
+    B --> C["/pqc-harden (TLS 1.3, SSH & PKI)"]
+    C --> D["/pqc-verify (Tamper & Audit Gate)"]
 ```
 
-### Progressive-Disclosure Knowledge Base
+### Repository Layout
 
-| Module | Purpose |
-| :--- | :--- |
-| [**`SKILL.md`**](./SKILL.md) | Master 5-phase operational runbook, threat model, and verification checklist |
-| [**`scripts/pqc_audit.py`**](./scripts/pqc_audit.py) | Zero-dependency static scanner, OpenSSL 3.5+ probe, and **CycloneDX 1.6 CBOM** generator |
-| [**`references/nist-standards-and-sizing.md`**](./references/nist-standards-and-sizing.md) | FIPS 203/204/205/206, HQC, NIST IR 8547, CNSA 2.0, and exact byte-dimension tables |
-| [**`references/hybrid-construction-patterns.md`**](./references/hybrid-construction-patterns.md) | Transcript-bound KEM-DEM combiners, composite `AND` signatures, and `PQv1` wire framing |
-| [**`references/language-ecosystems.md`**](./references/language-ecosystems.md) | Verified production APIs across **Python, TypeScript/Node, Go, Rust, Java, C#/.NET, and C/C++** |
-| [**`references/protocols-and-infrastructure.md`**](./references/protocols-and-infrastructure.md) | **TLS 1.3** (`Nginx`, `HAProxy`, `Caddy`, `Envoy`, `OpenSSL 3.5+`), **OpenSSH 10+**, **JWT/JOSE**, **X.509**, and **WireGuard/IPsec** |
-| [**`examples/`**](./examples/) | Drop-in Hybrid `X25519 + ML-KEM-768` & `Ed25519 + ML-DSA-65` implementations in Python, TypeScript, and Go |
+```text
+portquantum/
+├── plugin.json                                           # Bundle manifest (name, logo, suggested slash commands)
+├── assets/
+│   ├── logo.svg                                          # Square 256x256 plugin icon
+│   └── banner.svg                                        # Repository header graphic
+└── skills/
+    ├── pqc-audit/                                        # /pqc-audit — Discovery, sizing triage & CycloneDX 1.6 CBOM
+    │   ├── SKILL.md
+    │   ├── scripts/pqc_audit.py
+    │   └── references/nist-standards-and-sizing.md
+    ├── pqc-migrate/                                      # /pqc-migrate — Hybrid KEM-DEM & Composite Signature code migration
+    │   ├── SKILL.md
+    │   ├── references/hybrid-construction-patterns.md
+    │   ├── references/language-ecosystems.md
+    │   └── examples/ (Python, TypeScript, Go)
+    ├── pqc-harden/                                       # /pqc-harden — TLS 1.3, Nginx/Envoy/Caddy, OpenSSH 10+, JWT & PKI
+    │   ├── SKILL.md
+    │   └── references/protocols-and-infrastructure.md
+    └── pqc-verify/                                       # /pqc-verify — Implicit-rejection, downgrade & CBOM regression gate
+        ├── SKILL.md
+        └── scripts/pqc_audit.py
+```
 
 ---
 
 ## 🔍 Standalone CLI & CycloneDX 1.6 CBOM Generator
 
-You can run [`scripts/pqc_audit.py`](./scripts/pqc_audit.py) directly in local terminals or CI/CD pipelines—**no `pip install` required** (pure Python 3.9+ standard library):
+You can also run [`skills/pqc-audit/scripts/pqc_audit.py`](./skills/pqc-audit/scripts/pqc_audit.py) directly in terminals or CI/CD pipelines—**no `pip install` required** (pure Python 3.9+ standard library):
 
 ```bash
-python scripts/pqc_audit.py /path/to/project \
+python skills/pqc-audit/scripts/pqc_audit.py /path/to/project \
   --cbom pqc-cbom.cdx.json \
   --report pqc-migration-report.md \
   --fail-on high
@@ -128,15 +143,6 @@ Top Migration Priorities:
 
 > [!TIP]
 > **Hybrid-Context Aware:** `pqc_audit.py` inspects surrounding context windows so valid hybrid implementations pairing `X25519` with `ML-KEM` (or `Ed25519` with `ML-DSA`) pass `--fail-on high` cleanly with zero false positives, while logging the PQC primitives as `cryptographic-asset` entries in your CycloneDX 1.6 CBOM. Use `# portquantum: ignore` on intentional legacy compatibility lines.
-
-### CLI Options
-
-| Flag | Description |
-| :--- | :--- |
-| `--cbom <file>` | Emit a standards-compliant **CycloneDX 1.6 CBOM** (`cryptographic-asset` components + NIST quantum security levels) |
-| `--report <file>` | Emit a prioritized Markdown migration plan grouping HNDL P0 items ahead of P2 auth upgrades |
-| `--json` | Emit structured JSON findings to `stdout` for automated agent or CI parsing |
-| `--fail-on <level>` | Exit with code `1` if findings meet or exceed `critical`, `high`, or `medium` (default: `none`) |
 
 ---
 
@@ -172,11 +178,11 @@ Top Migration Priorities:
 
 ## 🌐 Supported Language & Runtime Ecosystems
 
-| Ecosystem | Production PQC Stack Covered in [`language-ecosystems.md`](./references/language-ecosystems.md) | Reference Example |
+| Ecosystem | Production PQC Stack Covered in [`language-ecosystems.md`](./skills/pqc-migrate/references/language-ecosystems.md) | Reference Example |
 | :--- | :--- | :--- |
-| **Python** | `pyca/cryptography` (`mlkem`, `mldsa` on OpenSSL 3.5+), `liboqs-python` | [`python_hybrid_envelope.py`](./examples/python_hybrid_envelope.py) |
-| **TypeScript / Node.js** | `@noble/post-quantum`, `@noble/curves`, Node.js TLS (OpenSSL 3.5+) | [`typescript_noble_pqc.ts`](./examples/typescript_noble_pqc.ts) |
-| **Go** | Standard library `crypto/mlkem` & `crypto/tls` (Go 1.24+), Cloudflare `circl` | [`go_mlkem_hybrid.go`](./examples/go_mlkem_hybrid.go) |
+| **Python** | `pyca/cryptography` (`mlkem`, `mldsa` on OpenSSL 3.5+), `liboqs-python` | [`python_hybrid_envelope.py`](./skills/pqc-migrate/examples/python_hybrid_envelope.py) |
+| **TypeScript / Node.js** | `@noble/post-quantum`, `@noble/curves`, Node.js TLS (OpenSSL 3.5+) | [`typescript_noble_pqc.ts`](./skills/pqc-migrate/examples/typescript_noble_pqc.ts) |
+| **Go** | Standard library `crypto/mlkem` & `crypto/tls` (Go 1.24+), Cloudflare `circl` | [`go_mlkem_hybrid.go`](./skills/pqc-migrate/examples/go_mlkem_hybrid.go) |
 | **Rust** | `rustls` (`aws-lc-rs` default `X25519MLKEM768`), RustCrypto `ml-kem` & `ml-dsa` | Covered in reference guide |
 | **Java / Kotlin** | JDK 24+ native JCA (`JEP 496` `KEM`, `JEP 497` `ML-DSA`), Bouncy Castle `1.79+` | Covered in reference guide |
 | **C# / .NET** | .NET 10 native `System.Security.Cryptography` (`MLKem`, `MLDsa`, `SlhDsa`), BouncyCastle | Covered in reference guide |
@@ -184,51 +190,24 @@ Top Migration Priorities:
 
 ---
 
-## 💬 Agent Prompt Cookbook
+## ⌨️ Slash Commands
 
-<details open>
-<summary><strong>1. Full Codebase Audit + CBOM + Prioritized Migration Plan</strong></summary>
+Invoke any workflow directly from your agent's chat input using `/<command>` (with optional file, directory, or profile arguments):
 
-```text
-Use the portquantum skill to audit this repository for quantum-vulnerable cryptography.
-Generate a CycloneDX 1.6 CBOM (pqc-cbom.cdx.json) and a migration report, separating
-Harvest-Now-Decrypt-Later P0 exposures from signature/auth upgrades, and check our
-DB schemas and cookie/header limits before proposing code changes.
+| Slash Command | Skill | What It Does |
+| :--- | :--- | :--- |
+| **`/pqc-audit`** | [`skills/pqc-audit`](./skills/pqc-audit/SKILL.md) | Scans the workspace, generates `pqc-cbom.cdx.json` (**CycloneDX 1.6 CBOM**) & `pqc-migration-report.md`, separates HNDL P0 exposures from P2 auth upgrades, and checks DB/cookie byte limits. |
+| **`/pqc-migrate`** | [`skills/pqc-migrate`](./skills/pqc-migrate/SKILL.md) | Refactors `RSA`, `ECDH`, `ECDSA`, `Ed25519`, `AES-128`, `SHA-1`, and pre-FIPS `Kyber`/`Dilithium` code to Hybrid `X25519 + ML-KEM-768` envelopes and Composite `ML-DSA-65` (`AND`) signatures with dual-read `PQv1` versioning. |
+| **`/pqc-harden`** | [`skills/pqc-harden`](./skills/pqc-harden/SKILL.md) | Hardens TLS 1.3 (`X25519MLKEM768` in Nginx, HAProxy, Caddy, Envoy, OpenSSL 3.5+), OpenSSH 10+ (`mlkem768x25519-sha256`), JWT/JWKS cookie/header architecture, X.509 PKI, and WireGuard/IPsec. |
+| **`/pqc-verify`** | [`skills/pqc-verify`](./skills/pqc-verify/SKILL.md) | Runs the post-migration security gate: `pqc_audit.py --fail-on high`, ML-KEM implicit-rejection tests, hybrid classical/PQC bit-flip downgrade tests, and wire-size boundary checks. |
+
+```bash
+# Full end-to-end migration flow inside your AI coding agent:
+/pqc-audit
+/pqc-migrate src/crypto
+/pqc-harden nginx ssh jwt
+/pqc-verify
 ```
-
-</details>
-
-<details>
-<summary><strong>2. Migrate RSA-OAEP / ECDH Encryption to Hybrid ML-KEM-768 Envelopes</strong></summary>
-
-```text
-Migrate our RSA-OAEP and AES-128 encryption helpers to a versioned Hybrid X25519 +
-ML-KEM-768 + HKDF-SHA-384 + AES-256-GCM envelope using portquantum. Keep backward-compatible
-v1 decryption working during rollout and add tamper/implicit-rejection unit tests.
-```
-
-</details>
-
-<details>
-<summary><strong>3. Harden TLS 1.3, Nginx/Envoy, and OpenSSH Infrastructure</strong></summary>
-
-```text
-Upgrade our Nginx, Envoy, Dockerfile OpenSSL base images, and sshd_config files to
-negotiate post-quantum hybrid key exchange (X25519MLKEM768 and mlkem768x25519-sha256)
-with 256-bit post-Grover symmetric ciphers in compliance with NIST IR 8547.
-```
-
-</details>
-
-<details>
-<summary><strong>4. Upgrade API Signatures / Webhooks to Composite ML-DSA-65 + Ed25519</strong></summary>
-
-```text
-Migrate our Ed25519 webhook and artifact signing module to composite ML-DSA-65 + Ed25519
-dual signatures with domain separation, strict AND verification, and key-ID rotation.
-```
-
-</details>
 
 ---
 

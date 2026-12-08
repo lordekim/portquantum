@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="PortQuantum Logo">
+  <defs>
+    <linearGradient id="pqRing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="50%" stop-color="#818CF8" />
+      <stop offset="100%" stop-color="#34D399" />
+    </linearGradient>
+    <linearGradient id="pqFill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#1E293B" />
+    </linearGradient>
+  </defs>
+
+  <!-- 10%+ outer margin baked in (hexagon spans 28..228) -->
+  <polygon points="128,28 215,78 215,178 128,228 41,178 41,78" fill="url(#pqFill)" stroke="url(#pqRing)" stroke-width="8" stroke-linejoin="round" />
+  <polygon points="128,58 189,93 189,163 128,198 67,163 67,93" fill="none" stroke="#64748B" stroke-width="2.5" stroke-dasharray="6 6" />
+
+  <!-- Lattice Mesh -->
+  <g stroke="#38BDF8" stroke-opacity="0.45" stroke-width="2.2">
+    <line x1="41" y1="78" x2="128" y2="128" />
+    <line x1="215" y1="78" x2="128" y2="128" />
+    <line x1="128" y1="228" x2="128" y2="128" />
+    <line x1="67" y1="93" x2="189" y2="163" />
+    <line x1="189" y1="93" x2="67" y2="163" />
+  </g>
+
+  <!-- Shortest Lattice Vector Highlight -->
+  <line x1="88" y1="105" x2="168" y2="151" stroke="#34D399" stroke-width="6" stroke-linecap="round" />
+
+  <!-- Nodes -->
+  <circle cx="128" cy="28" r="7" fill="#38BDF8" />
+  <circle cx="215" cy="78" r="7" fill="#818CF8" />
+  <circle cx="215" cy="178" r="7" fill="#34D399" />
+  <circle cx="128" cy="228" r="7" fill="#38BDF8" />
+  <circle cx="41" cy="178" r="7" fill="#818CF8" />
+  <circle cx="41" cy="78" r="7" fill="#34D399" />
+
+  <circle cx="88" cy="105" r="8" fill="#34D399" stroke="#0F172A" stroke-width="3" />
+  <circle cx="168" cy="151" r="8" fill="#34D399" stroke="#0F172A" stroke-width="3" />
+  <circle cx="128" cy="128" r="10" fill="#F8FAFC" stroke="#38BDF8" stroke-width="4" />
+</svg>

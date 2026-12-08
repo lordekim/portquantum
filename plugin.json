@@ -1,0 +1,17 @@
+{
+  "name": "portquantum",
+  "displayName": "PortQuantum",
+  "version": "1.1.0",
+  "description": "Audit codebases for quantum-vulnerable cryptography, generate CycloneDX 1.6 CBOMs, and migrate code and infrastructure to NIST Post-Quantum Cryptography.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "lordekim",
+    "url": "https://github.com/lordekim"
+  },
+  "repository": "https://github.com/lordekim/portquantum",
+  "suggestedPrompts": [
+    "/pqc-audit",
+    "/pqc-migrate",
+    "/pqc-harden"
+  ]
+}
