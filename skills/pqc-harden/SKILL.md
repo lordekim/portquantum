@@ -28,7 +28,7 @@ Read [references/protocols-and-infrastructure.md](./references/protocols-and-inf
 - Ensure base Dockerfiles / runtime environments link against **OpenSSL 3.5+**, **BoringSSL**, **AWS-LC**, **Go 1.24+**, or **Rustls 0.23+** (native `ML-KEM` support without legacy `oqs-provider` hacks).
 - Enforce `TLSv1.3` minimum where client compatibility allows (TLS 1.2 does not negotiate `X25519MLKEM768`).
 - Configure hybrid group preference with graceful classical fallback during transition:
-  -Groups: `X25519MLKEM768:SecP256r1MLKEM768:X25519:P-256` (or pure `SecP384r1MLKEM1024` / `ML-KEM-1024` for strict CNSA 2.0 profiles).
+  - Groups: `X25519MLKEM768:SecP256r1MLKEM768:X25519:P-256` (or pure `SecP384r1MLKEM1024` / `ML-KEM-1024` for strict CNSA 2.0 profiles).
   - TLS 1.3 CipherSuites: prioritize 256-bit post-Grover AEAD (`TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256`).
 - Raise reverse-proxy header buffers (`large_client_header_buffers 4 16k;` in Nginx, `--max-http-header-size=32768` in Node.js, `max_request_headers_kb` in Envoy) whenever PQC JWTs or mTLS certs traverse HTTP headers.
 

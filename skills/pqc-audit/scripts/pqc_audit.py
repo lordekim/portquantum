@@ -266,7 +266,8 @@ RULES: List[CryptoRule] = [
         hndl_exposure=True,
         quantum_level=0,
         pattern=re.compile(
-            r"\b(?:TLSv1(?:\.[012])?|PROTOCOL_TLSv1(?:_[12])?|VersionTLS1[012]|SslProtocols\.Tls1[12]?)\b"
+            r"\b(?:TLSv1(?:\.[012]\b|(?!\.\d)\b)|TLSv1_[012]\b|"
+            r"PROTOCOL_TLSv1(?:_[12])?\b|VersionTLS1[012]\b|SslProtocols\.Tls1[12]?\b)"
         ),
         replacement="TLS 1.3 exclusively (with X25519MLKEM768 / SecP256r1MLKEM768 hybrid key shares)",
         rationale="Post-quantum hybrid key exchange (X25519MLKEM768) is standardized strictly for TLS 1.3+; TLS 1.2 negotiations fall back to classical ECDHE/RSA.",
@@ -630,7 +631,7 @@ def print_console_summary(target_name: str, summary: AuditSummary) -> None:
     print(f"=== PortQuantum PQC Audit: {target_name} ===")
     print(f"Scanned files        : {summary.scanned_files}")
     status = "READY (OpenSSL 3.5+)" if summary.openssl_pqc_ready else "UPGRADE RECOMMENDED (< OpenSSL 3.5)"
-    print(f"Local OpenSSL stack  : {summary.openssl_runtime} [{status}]")
+    print(f"Python stdlib ssl    : {summary.openssl_runtime} [{status}]")
     print(
         f"Findings             : CRITICAL={summary.counts['CRITICAL']} | "
         f"HIGH={summary.counts['HIGH']} | MEDIUM={summary.counts['MEDIUM']} | "
